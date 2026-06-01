@@ -1,0 +1,1319 @@
+/* ==========================================================================
+   SST Portal Grid - Style Sheet
+   DESIGN.md に完全に準拠したプレミアムデザインシステム (特定ブランドワード除外)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. デザインシステムトークン (CSS変数)
+   -------------------------------------------------------------------------- */
+:root {
+  /* ブランドカラー */
+  --primary: #0070d1;
+  --primary-pressed: #0064b7;
+  --primary-active: #004d8d;
+  --commerce: #d53b00;
+  --commerce-pressed: #aa2f00;
+  
+  /* 角丸 */
+  --rounded-none: 0px;
+  --rounded-sm: 4px;
+  --rounded-md: 8px;
+  --rounded-lg: 16px;
+  --rounded-full: 9999px;
+
+  /* 余白ベース */
+  --spacing-xxs: 4px;
+  --spacing-xs: 8px;
+  --spacing-sm: 12px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-xxl: 48px;
+  --spacing-section: 96px;
+
+  /* トランジション */
+  --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  --transition-fast: all 0.15s ease;
+  
+  /* グリッドパラメータ */
+  --grid-gap: 24px;
+  --grid-row-height: 90px;
+}
+
+/* ダークモード設定 (Default) */
+html[data-theme="dark"] {
+  --canvas: #000000;
+  --surface-elevated: #121314;
+  --surface-card: #181818;
+  --surface-soft: #1d1e22;
+  --surface-filter: rgba(255, 255, 255, 0.08);
+  --hairline: rgba(229, 229, 229, 0.15);
+  --text-primary: #ffffff;
+  --text-body: rgba(255, 255, 255, 0.7);
+  --text-mute: rgba(255, 255, 255, 0.55);
+  --text-disabled: rgba(255, 255, 255, 0.3);
+  --link-color: #53b1ff;
+  --warning: #c81b3a;
+  
+  --shadow-resting: none;
+  --shadow-active: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* ライトモード設定 */
+html[data-theme="light"] {
+  --canvas: #ffffff;
+  --surface-elevated: #f3f3f3;
+  --surface-card: #f5f7fa;
+  --surface-soft: #eaecee;
+  --surface-filter: rgba(245, 247, 250, 0.6);
+  --hairline: rgba(0, 0, 0, 0.08);
+  --text-primary: #000000;
+  --text-body: rgba(0, 0, 0, 0.65);
+  --text-mute: #6b6b6b;
+  --text-disabled: #cccccc;
+  --link-color: #0064b7;
+  --warning: #c81b3a;
+  
+  --shadow-resting: none;
+  --shadow-active: 0 8px 24px rgba(0, 70, 209, 0.12);
+}
+
+/* --------------------------------------------------------------------------
+   2. 基本リセットとタイポグラフィ
+   -------------------------------------------------------------------------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--canvas);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.5;
+  overflow-x: hidden;
+  transition: background-color 0.4s ease, color 0.4s ease;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* スクロールバーのプレミアムなカスタマイズ */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--canvas);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--surface-soft);
+  border-radius: var(--rounded-full);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-mute);
+}
+
+/* タイポグラフィ（DESIGN.md: weight 300 displays, weight 400 body） */
+h1, h2, h3, h4, .display-font {
+  font-family: 'Roboto', 'Inter', sans-serif;
+  font-weight: 300;
+  letter-spacing: -0.01em;
+}
+
+/* --------------------------------------------------------------------------
+   3. ヘッダー・ナビゲーション (DESIGN.md: primary-nav & sub-nav)
+   -------------------------------------------------------------------------- */
+.primary-nav {
+  background-color: #000000; /* ナビゲーションは常に黒 */
+  color: #ffffff;
+  height: 48px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+}
+
+.nav-container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-lg);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  user-select: none;
+}
+
+.logo-icon {
+  background-color: var(--primary);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 2px 8px;
+  border-radius: var(--rounded-sm);
+  letter-spacing: 0.1em;
+}
+
+.logo-text {
+  font-family: 'Roboto', sans-serif;
+  font-weight: 300;
+  font-size: 16px;
+  letter-spacing: 0.25em;
+  color: #ffffff;
+}
+
+.nav-center {
+  display: flex;
+  gap: var(--spacing-xl);
+}
+
+.nav-link {
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  letter-spacing: 0.05em;
+  transition: var(--transition-fast);
+  padding: 4px 0;
+  position: relative;
+  user-select: none;
+}
+
+.nav-link:hover, .nav-link.active {
+  color: #ffffff;
+}
+
+.nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: -12px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background-color: var(--primary);
+  border-radius: var(--rounded-full) var(--rounded-full) 0 0;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.theme-toggle-btn {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: var(--rounded-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-fast);
+}
+
+.theme-toggle-btn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.theme-toggle-btn .sun-icon {
+  display: none;
+}
+
+html[data-theme="light"] .theme-toggle-btn .sun-icon {
+  display: block;
+}
+html[data-theme="light"] .theme-toggle-btn .moon-icon {
+  display: none;
+}
+
+/* サブナビゲーション */
+.sub-nav {
+  background-color: #0c0d0e; /* 常に超深色 */
+  color: rgba(255, 255, 255, 0.7);
+  height: 40px;
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  position: sticky;
+  top: 48px;
+  z-index: 99;
+}
+
+.sub-nav-container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-lg);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  background-color: #deff20; /* Marathon Yellow (デザインのアクセント) */
+  border-radius: var(--rounded-full);
+}
+
+.save-status {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xxs);
+  color: var(--primary);
+  font-weight: 500;
+  transition: var(--transition-fast);
+}
+
+.save-status svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* --------------------------------------------------------------------------
+   4. ドロワーパネル (ウィジェット追加メニュー)
+   -------------------------------------------------------------------------- */
+.widget-drawer {
+  position: fixed;
+  top: 0;
+  right: -420px;
+  width: 400px;
+  height: 100%;
+  background-color: var(--surface-elevated);
+  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+  transition: right 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--hairline);
+}
+
+.widget-drawer.open {
+  right: 0;
+}
+
+.drawer-header {
+  padding: var(--spacing-lg);
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.drawer-title {
+  font-size: 22px;
+  font-weight: 300;
+  color: var(--text-primary);
+}
+
+.drawer-close {
+  background: transparent;
+  border: none;
+  color: var(--text-mute);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: var(--rounded-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-fast);
+}
+
+.drawer-close:hover {
+  background-color: var(--surface-soft);
+  color: var(--text-primary);
+}
+
+.drawer-content {
+  padding: var(--spacing-lg);
+  overflow-y: auto;
+  flex: 1;
+}
+
+.drawer-description {
+  font-size: 14px;
+  color: var(--text-body);
+  margin-bottom: var(--spacing-lg);
+}
+
+.widget-templates-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.template-card {
+  background-color: var(--surface-card);
+  border: 1px solid var(--hairline);
+  border-radius: var(--rounded-md);
+  padding: var(--spacing-md);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  transition: var(--transition-smooth);
+  cursor: pointer;
+}
+
+.template-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-active);
+}
+
+.template-icon {
+  width: 44px;
+  height: 44px;
+  background-color: var(--surface-soft);
+  color: var(--primary);
+  border-radius: var(--rounded-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.template-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.template-info {
+  flex: 1;
+}
+
+.template-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.template-desc {
+  font-size: 12px;
+  color: var(--text-mute);
+}
+
+.add-template-btn {
+  background-color: var(--primary);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--rounded-full);
+  padding: 8px 16px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: var(--transition-fast);
+}
+
+.add-template-btn:hover {
+  background-color: var(--primary-pressed);
+}
+
+.add-template-btn:active {
+  background-color: var(--primary-active);
+}
+
+.drawer-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(2px);
+  z-index: 999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.drawer-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* --------------------------------------------------------------------------
+   5. メインダッシュボードビューポート＆グリッド
+   -------------------------------------------------------------------------- */
+.dashboard-viewport {
+  flex: 1;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: var(--spacing-xl) var(--spacing-lg) var(--spacing-section);
+  position: relative;
+}
+
+/* プレミアムなグリッド背景ガイド */
+.grid-background-overlay {
+  position: absolute;
+  top: var(--spacing-xl);
+  left: var(--spacing-lg);
+  right: var(--spacing-lg);
+  bottom: var(--spacing-section);
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--grid-gap);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+body.edit-mode .grid-background-overlay {
+  opacity: 0.15;
+}
+
+.grid-background-overlay div {
+  border-left: 1px dashed var(--text-mute);
+  border-right: 1px dashed var(--text-mute);
+  height: 100%;
+  background: rgba(0, 112, 209, 0.01);
+}
+
+/* ウィジェットグリッドコンテナ */
+.widget-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-auto-rows: var(--grid-row-height);
+  gap: var(--grid-gap);
+  min-height: 600px;
+  position: relative;
+  z-index: 1;
+}
+
+/* --------------------------------------------------------------------------
+   6. ウィジェットカード (DESIGN.md: product-card)
+   -------------------------------------------------------------------------- */
+.widget-card {
+  background-color: var(--surface-card);
+  border: 1px solid var(--hairline);
+  border-radius: var(--rounded-md);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: transform 0.2s cubic-bezier(0.25, 0.8, 0.25, 1), 
+              box-shadow 0.2s cubic-bezier(0.25, 0.8, 0.25, 1),
+              border-color 0.2s ease;
+  user-select: none;
+  overflow: hidden;
+  box-shadow: var(--shadow-resting);
+}
+
+.widget-card:hover {
+  border-color: rgba(0, 112, 209, 0.4);
+}
+
+/* ドラッグ中のスタイル */
+.widget-card.dragging {
+  opacity: 0.4;
+  transform: scale(0.98);
+  border-color: var(--primary);
+  box-shadow: var(--shadow-active);
+  z-index: 10;
+}
+
+.widget-card.ghost {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.95;
+  transform: scale(1.02);
+  z-index: 1000;
+  border-color: var(--primary);
+  box-shadow: var(--shadow-active);
+}
+
+/* ドラッグ用ヘッダー */
+.widget-header {
+  padding: var(--spacing-sm) var(--spacing-md);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--hairline);
+  cursor: grab;
+  background-color: rgba(0,0,0,0.03);
+}
+
+.widget-header:active {
+  cursor: grabbing;
+}
+
+.widget-title-area {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+}
+
+.widget-title-area svg {
+  width: 16px;
+  height: 16px;
+  color: var(--primary);
+}
+
+.widget-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xxs);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.widget-card:hover .widget-actions {
+  opacity: 1;
+}
+
+.widget-action-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-mute);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: var(--rounded-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-fast);
+}
+
+.widget-action-btn:hover {
+  background-color: var(--surface-soft);
+  color: var(--text-primary);
+}
+
+.widget-action-btn.delete:hover {
+  color: var(--warning);
+  background-color: rgba(200, 27, 58, 0.1);
+}
+
+/* ウィジェットボディ */
+.widget-body {
+  padding: var(--spacing-md);
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* リサイズハンドル */
+.resize-handle {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 16px;
+  height: 16px;
+  cursor: se-resize;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 2px;
+  opacity: 0.3;
+  transition: opacity 0.2s ease;
+  z-index: 5;
+}
+
+.widget-card:hover .resize-handle {
+  opacity: 0.8;
+}
+
+.resize-handle::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--text-mute);
+  border-bottom: 2px solid var(--text-mute);
+}
+
+/* グリッド上のプレースホルダー */
+.grid-placeholder {
+  background: rgba(0, 112, 209, 0.05);
+  border: 2px dashed var(--primary);
+  border-radius: var(--rounded-md);
+  display: none;
+  pointer-events: none;
+  z-index: 2;
+  transition: all 0.15s ease-out;
+}
+
+/* --------------------------------------------------------------------------
+   7. 各種ウィジェット内部パーツ設計
+   -------------------------------------------------------------------------- */
+
+/* A. クロックウィジェット */
+.widget-clock-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  gap: var(--spacing-xxs);
+}
+
+.clock-time {
+  font-family: 'Roboto', sans-serif;
+  font-weight: 300;
+  font-size: 38px;
+  color: var(--text-primary);
+  line-height: 1;
+  display: flex;
+  align-items: baseline;
+  letter-spacing: -0.5px;
+}
+
+.clock-seconds {
+  font-size: 18px;
+  color: var(--primary);
+  margin-left: 2px;
+  font-weight: 400;
+  width: 24px;
+}
+
+.clock-date {
+  font-size: 13px;
+  color: var(--text-mute);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* B. タスク（ToDo）ウィジェット */
+.widget-tasks-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.task-progress-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-sm);
+  background-color: var(--surface-soft);
+  padding: 8px 12px;
+  border-radius: var(--rounded-sm);
+}
+
+.progress-info {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-body);
+}
+
+.progress-bar-container {
+  flex: 1;
+  height: 6px;
+  background-color: var(--surface-card);
+  border-radius: var(--rounded-full);
+  margin-left: var(--spacing-md);
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: var(--primary);
+  width: 0%;
+  border-radius: var(--rounded-full);
+  transition: width 0.3s ease;
+}
+
+.task-input-form {
+  display: flex;
+  gap: var(--spacing-xs);
+  margin-bottom: var(--spacing-sm);
+}
+
+.task-input {
+  flex: 1;
+  background-color: var(--surface-soft);
+  border: 1px solid var(--hairline);
+  color: var(--text-primary);
+  border-radius: var(--rounded-sm);
+  padding: 8px 12px;
+  font-size: 13px;
+  font-family: inherit;
+  transition: var(--transition-fast);
+}
+
+.task-input:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.task-add-btn {
+  background-color: var(--primary);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--rounded-sm);
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.task-add-btn:hover {
+  background-color: var(--primary-pressed);
+}
+
+.task-list {
+  list-style: none;
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xxs);
+  padding-right: 4px;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  background-color: var(--surface-soft);
+  border-radius: var(--rounded-sm);
+  transition: var(--transition-fast);
+}
+
+.task-item-left {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  flex: 1;
+  overflow: hidden;
+}
+
+.task-checkbox {
+  width: 16px;
+  height: 16px;
+  border-radius: var(--rounded-sm);
+  border: 1.5px solid var(--text-mute);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-fast);
+}
+
+.task-item.completed .task-checkbox {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+.task-checkbox svg {
+  width: 10px;
+  height: 10px;
+  color: #ffffff;
+  display: none;
+}
+
+.task-item.completed .task-checkbox svg {
+  display: block;
+}
+
+.task-text {
+  font-size: 13px;
+  color: var(--text-primary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: var(--transition-fast);
+}
+
+.task-item.completed .task-text {
+  text-decoration: line-through;
+  color: var(--text-mute);
+}
+
+.task-del-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-mute);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: var(--rounded-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.task-item:hover .task-del-btn {
+  opacity: 1;
+}
+
+.task-del-btn:hover {
+  color: var(--warning);
+}
+
+/* C. 天気ウィジェット */
+.widget-weather-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.weather-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.weather-city-select {
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+}
+
+.weather-city-select option {
+  background-color: var(--surface-card);
+  color: var(--text-primary);
+}
+
+.weather-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: var(--spacing-xs) 0;
+}
+
+.weather-anim-icon {
+  width: 54px;
+  height: 54px;
+  color: var(--primary);
+}
+
+/* 天気アニメーション用のキーフレーム */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+  100% { transform: translateY(0px); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.weather-anim-icon svg {
+  animation: float 4s ease-in-out infinite;
+}
+
+.weather-anim-icon .sun-element {
+  animation: spin-slow 16s linear infinite;
+  transform-origin: center;
+}
+
+.weather-temp-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.weather-temp {
+  font-family: 'Roboto', sans-serif;
+  font-weight: 300;
+  font-size: 32px;
+  line-height: 1;
+  color: var(--text-primary);
+}
+
+.weather-desc {
+  font-size: 12px;
+  color: var(--text-mute);
+  font-weight: 500;
+}
+
+.weather-stats {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--hairline);
+  padding-top: var(--spacing-xs);
+  font-size: 11px;
+  color: var(--text-mute);
+}
+
+.weather-stat-item {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+/* D. クイックメモウィジェット */
+.widget-notes-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.notes-textarea {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--text-body);
+  font-family: inherit;
+  font-size: 13.5px;
+  line-height: 1.5;
+  resize: none;
+  outline: none;
+}
+
+.notes-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10px;
+  color: var(--text-disabled);
+  border-top: 1px solid var(--hairline);
+  padding-top: 6px;
+  margin-top: 6px;
+}
+
+/* E. システムモニターウィジェット */
+.widget-system-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.system-stats {
+  display: flex;
+  gap: var(--spacing-md);
+}
+
+.system-gauge {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.gauge-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-mute);
+}
+
+.gauge-bar-outer {
+  height: 4px;
+  background-color: var(--surface-soft);
+  border-radius: var(--rounded-full);
+  overflow: hidden;
+}
+
+.gauge-bar-inner {
+  height: 100%;
+  background: var(--primary);
+  width: 30%;
+  border-radius: var(--rounded-full);
+  transition: width 0.8s ease;
+}
+
+.gauge-bar-inner.ram {
+  background: var(--commerce);
+}
+
+/* ダイナミックな波形チャート */
+.system-chart-area {
+  height: 40px;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--rounded-sm);
+  background-color: rgba(0,0,0,0.1);
+  border: 1px solid var(--hairline);
+}
+
+.system-wave-path {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 2;
+}
+
+/* F. フォーカスタイマーウィジェット */
+.widget-timer-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  height: 100%;
+}
+
+.timer-circle-container {
+  position: relative;
+  width: 90px;
+  height: 90px;
+}
+
+.timer-svg {
+  transform: rotate(-90deg);
+  width: 100%;
+  height: 100%;
+}
+
+.timer-track-circle {
+  fill: none;
+  stroke: var(--surface-soft);
+  stroke-width: 6;
+}
+
+.timer-progress-circle {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 251.2; /* 2 * PI * r (r = 40) = 251.2 */
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1s linear;
+}
+
+.timer-time-display {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Roboto', sans-serif;
+  font-weight: 300;
+  font-size: 18px;
+  color: var(--text-primary);
+}
+
+.timer-controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.timer-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-align: center;
+}
+
+.timer-btn-row {
+  display: flex;
+  gap: var(--spacing-xs);
+}
+
+.timer-btn {
+  background-color: var(--surface-soft);
+  color: var(--text-primary);
+  border: 1px solid var(--hairline);
+  width: 36px;
+  height: 36px;
+  border-radius: var(--rounded-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.timer-btn:hover {
+  background-color: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+.timer-btn.active {
+  background-color: var(--commerce);
+  border-color: var(--commerce);
+  color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   8. フッターセクション (DESIGN.md: footer-section に準拠。ブルーのフッター)
+   -------------------------------------------------------------------------- */
+.footer-section {
+  background-color: var(--primary);
+  color: #ffffff;
+  padding: var(--spacing-xxl) 0 var(--spacing-xl) 0;
+  font-size: 14px;
+  position: relative;
+  z-index: 10;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  margin-top: auto;
+}
+
+.footer-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-lg);
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: var(--spacing-xxl);
+  margin-bottom: var(--spacing-xxl);
+}
+
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.footer-logo {
+  font-family: 'Roboto', sans-serif;
+  font-size: 32px;
+  font-weight: 300;
+  letter-spacing: 0.3em;
+  line-height: 1;
+}
+
+.footer-tagline {
+  color: rgba(255, 255, 255, 0.7);
+  max-width: 320px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.footer-links {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-lg);
+}
+
+.footer-column h5 {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--spacing-md);
+  color: #ffffff;
+}
+
+.footer-column ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.footer-column a {
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+  transition: var(--transition-fast);
+  font-size: 13px;
+}
+
+.footer-column a:hover {
+  color: #ffffff;
+  padding-left: 2px;
+}
+
+.footer-bottom {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: var(--spacing-md) var(--spacing-lg) 0 var(--spacing-lg);
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.footer-bottom p {
+  width: 100%;
+  text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   9. メディアクエリ・レスポンシブ設計 (DESIGN.md: Breakpoints)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1200px) {
+  /* 12カラムから 8カラム程度へ調整 */
+  .widget-grid {
+    grid-template-columns: repeat(8, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  /* タブレット: 6カラム、ドラッグ機能の抑制 */
+  .widget-grid {
+    grid-template-columns: repeat(6, 1fr);
+    gap: var(--spacing-md);
+  }
+  
+  .footer-container {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-xl);
+  }
+
+  .footer-links {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .nav-center {
+    display: none; /* シンプルにするため中央メニューは非表示 */
+  }
+
+  .widget-drawer {
+    width: 100%;
+    right: -100%;
+  }
+}
+
+@media (max-width: 480px) {
+  /* モバイル: 1カラムまたは2カラム、縦スクロール */
+  .widget-grid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: auto; /* 縦積み */
+  }
+
+  .widget-card {
+    grid-column: span 1 !important;
+    height: 220px !important; /* モバイルでは固定高 */
+  }
+
+  .footer-links {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+  }
+  
+  .dashboard-viewport {
+    padding: var(--spacing-md) var(--spacing-sm) var(--spacing-xl);
+  }
+}

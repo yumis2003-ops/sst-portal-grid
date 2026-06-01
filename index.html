@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SST Portal Grid - カスタマイズウィジェットダッシュボード</title>
+  <!-- Google Fonts: Roboto (Light 300) for Headings, Inter (400/500/600/700) for Body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+  <!-- Lucide Icons for clean modern visual accents -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- プライマリナビゲーション（DESIGN.md: primary-nav に準拠） -->
+  <header class="primary-nav">
+    <div class="nav-container">
+      <div class="nav-left">
+        <!-- SSTを冠したプレミアムロゴ。ブランドのオリジナル文字は一切排除 -->
+        <div class="logo-area">
+          <span class="logo-icon">SST</span>
+          <span class="logo-text">PORTAL GRID</span>
+        </div>
+      </div>
+      <nav class="nav-center">
+        <span class="nav-link active">ダッシュボード</span>
+        <span class="nav-link" id="btn-add-widget-trigger">ウィジェット追加</span>
+        <span class="nav-link" id="btn-reset-layout">レイアウト初期化</span>
+      </nav>
+      <div class="nav-right">
+        <!-- テーマ切り替え (ダーク/ライト) -->
+        <button class="theme-toggle-btn" id="theme-toggle" title="テーマ切り替え">
+          <i data-lucide="sun" class="sun-icon"></i>
+          <i data-lucide="moon" class="moon-icon"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- サブナビゲーション（DESIGN.md: sub-nav 準拠。ダッシュボード状態のインフォを表示） -->
+  <div class="sub-nav">
+    <div class="sub-nav-container">
+      <div class="status-indicator">
+        <span class="status-dot animate-pulse"></span>
+        <span class="status-message">システム稼働中 — 配置はドラッグ＆ドロップでカスタマイズ可能</span>
+      </div>
+      <div class="save-status" id="save-status">
+        <i data-lucide="cloud-lightning"></i>
+        <span>ローカルに保存済み</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ウィジェット追加ドロワー（DESIGN.md: product-card を踏襲したプレミアムドロワー） -->
+  <aside class="widget-drawer" id="widget-drawer">
+    <div class="drawer-header">
+      <h3 class="drawer-title">ウィジェットを追加</h3>
+      <button class="drawer-close" id="btn-close-drawer">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <div class="drawer-content">
+      <p class="drawer-description">追加したいウィジェットを選択してください。グリッドの空きスペースに配置されます。</p>
+      
+      <div class="widget-templates-grid">
+        <!-- クロック -->
+        <div class="template-card" data-widget-type="clock">
+          <div class="template-icon"><i data-lucide="clock"></i></div>
+          <div class="template-info">
+            <h4 class="template-name">デジタルクロック</h4>
+            <p class="template-desc">秒スケールと日付を表示するプレミアム時計</p>
+          </div>
+          <button class="add-template-btn"><i data-lucide="plus"></i> 追加</button>
+        </div>
+
+        <!-- タスク -->
+        <div class="template-card" data-widget-type="tasks">
+          <div class="template-icon"><i data-lucide="check-square"></i></div>
+          <div class="template-info">
+            <h4 class="template-name">タスクマネージャー</h4>
+            <p class="template-desc">進捗リングを備えたインタラクティブなToDoリスト</p>
+          </div>
+          <button class="add-template-btn"><i data-lucide="plus"></i> 追加</button>
+        </div>
+
+        <!-- 天気 -->
+        <div class="template-card" data-widget-type="weather">
+          <div class="template-icon"><i data-lucide="cloud-sun"></i></div>
+          <div class="template-info">
+            <h4 class="template-name">SST 天気予報</h4>
+            <p class="template-desc">アニメーションアイコンと主要都市の予報</p>
+          </div>
+          <button class="add-template-btn"><i data-lucide="plus"></i> 追加</button>
+        </div>
+
+        <!-- メモ -->
+        <div class="template-card" data-widget-type="notes">
+          <div class="template-icon"><i data-lucide="file-text"></i></div>
+          <div class="template-info">
+            <h4 class="template-name">クイックメモ</h4>
+            <p class="template-desc">オートセーブと文字数カウンター付きのノート</p>
+          </div>
+          <button class="add-template-btn"><i data-lucide="plus"></i> 追加</button>
+        </div>
+
+        <!-- システムモニター -->
+        <div class="template-card" data-widget-type="system">
+          <div class="template-icon"><i data-lucide="activity"></i></div>
+          <div class="template-info">
+            <h4 class="template-name">コンソールリソース</h4>
+            <p class="template-desc">CPU・RAM使用状況の動的波形モニター</p>
+          </div>
+          <button class="add-template-btn"><i data-lucide="plus"></i> 追加</button>
+        </div>
+
+        <!-- タイマー -->
+        <div class="template-card" data-widget-type="timer">
+          <div class="template-icon"><i data-lucide="timer"></i></div>
+          <div class="template-info">
+            <h4 class="template-name">フォーカスタイマー</h4>
+            <p class="template-desc">ポモドーロサイクルの円形タイマー</p>
+          </div>
+          <button class="add-template-btn"><i data-lucide="plus"></i> 追加</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ドロワー用のオーバーレイ -->
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+
+  <!-- メインコンテンツ領域 -->
+  <main class="dashboard-viewport">
+    
+    <!-- 背景に薄く表示されるグリッドガイド（プレミアムな視覚効果） -->
+    <div class="grid-background-overlay" id="grid-background-overlay">
+      <!-- JSでカラム数に応じたグリッドガイドを生成する -->
+    </div>
+
+    <!-- ウィジェットを実際にドラッグ＆ドロップして配置するコンテナ -->
+    <div class="widget-grid" id="widget-grid">
+      <!-- ここにJSで動的にウィジェットが配置されます -->
+      <!-- ドラッグ時のプレースホルダー -->
+      <div class="grid-placeholder" id="grid-placeholder"></div>
+    </div>
+  </main>
+
+  <!-- フッター（DESIGN.md: footer-section に準拠。ブルーのフッター） -->
+  <footer class="footer-section">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <span class="footer-logo">SST</span>
+        <p class="footer-tagline">自分だけのダッシュボードを、美しく、意のままにカスタマイズ。</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-column">
+          <h5>ウィジェット</h5>
+          <ul>
+            <li><a href="#" class="add-from-footer" data-type="clock">時計</a></li>
+            <li><a href="#" class="add-from-footer" data-type="tasks">タスク</a></li>
+            <li><a href="#" class="add-from-footer" data-type="weather">天気</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h5>ユーティリティ</h5>
+          <ul>
+            <li><a href="#" class="add-from-footer" data-type="notes">メモ</a></li>
+            <li><a href="#" class="add-from-footer" data-type="system">システム</a></li>
+            <li><a href="#" class="add-from-footer" data-type="timer">タイマー</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h5>アクション</h5>
+          <ul>
+            <li><a href="#" id="footer-reset-layout">レイアウトの初期化</a></li>
+            <li><a href="#" id="footer-toggle-theme">テーマ切り替え</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="copyright">©︎yumis2003-ops. SST Portal Grid is powered by clean modern design tokens.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    // Lucideアイコンの初期化
+    lucide.createIcons();
+  </script>
+</body>
+</html>
